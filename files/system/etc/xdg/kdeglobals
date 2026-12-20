@@ -7,7 +7,7 @@ AnimationDurationFactor=0.7
 kcm_updates=false
 
 [General]
-ColorScheme=WhiteSurDark
+ColorScheme=MacTahoeDark
 fixed=Fira Code,10,-1,5,50,0,0,0,0,0
 font=Inter,10,-1,5,400,0,0,0,0,0
 menuFont=Inter,10,-1,5,400,0,0,0,0,0
@@ -15,7 +15,7 @@ smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0
 toolBarFont=Inter,9,-1,5,400,0,0,0,0,0
 
 [Icons]
-Theme=WhiteSur-dark
+Theme=MacTahoe-dark
 
 [Desktop Entry]
 DefaultProfile=Vapor.profile

@@ -70,10 +70,17 @@ check "default look-and-feel is Hybra"     grep -q 'LookAndFeelPackage=com.hybra
 check "Hybra wallpaper 4K"                 test -f /usr/share/wallpapers/HybraOS/contents/images/3840x2160.jpg
 check "logo png"                           test -f /usr/share/pixmaps/hybra-os-logo.png
 check "logo icon 256"                      test -f /usr/share/icons/hicolor/256x256/apps/hybra-os-logo.png
-check "WhiteSur Plasma theme"              test -d /usr/share/plasma/desktoptheme/WhiteSur-dark
-check "WhiteSur icons"                     test -d /usr/share/icons/WhiteSur-dark
-check "WhiteSur cursors"                   test -d /usr/share/icons/WhiteSur-cursors
-check "Kvantum theme"                      test -d /usr/share/Kvantum/WhiteSur
+check "MacTahoe Plasma theme"              test -d /usr/share/plasma/desktoptheme/MacTahoe-Dark
+check "MacTahoe colours"                   test -f /usr/share/color-schemes/MacTahoeDark.colors
+check "MacTahoe window buttons"            test -d /usr/share/aurorae/themes/MacTahoe-Dark
+check "MacTahoe icons"                     test -f /usr/share/icons/MacTahoe-dark/index.theme
+check "MacTahoe cursors"                   test -d /usr/share/icons/MacTahoe-cursors/cursors
+check "Kvantum theme"                      test -f /usr/share/Kvantum/MacTahoe/MacTahoeDark.kvconfig
+check "No Apple logo on start-here"        sh -c 'f=$(find -L /usr/share/icons/MacTahoe* -name "start-here*.svg"); [ -n "$f" ] && ! grep -lq "M10.356 286.57" $f && grep -lq "data:image/png" $f'
+check "Better Blur DX effect"              test -f /usr/lib64/qt6/plugins/kwin/effects/plugins/better_blur_dx.so
+check "Rounded Corners effect"             test -f /usr/lib64/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so
+check "Effects have their libraries"       sh -c '! ldd /usr/lib64/qt6/plugins/kwin/effects/plugins/better_blur_dx.so /usr/lib64/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so | grep -q "not found"'
+check "Effects licences"                   test -f /usr/share/licenses/hybra-third-party/better-blur-dx/LICENSE
 check "Inter font installed"               bash -c 'fc-list | grep -qi "Inter"'
 check "login screen wallpaper is Hybra"  grep -q 'wallpapers/HybraOS' /usr/lib/plasmalogin/defaults.conf
 check "lock screen wallpaper is Hybra"   grep -q 'wallpapers/HybraOS' /etc/xdg/kscreenlockerrc

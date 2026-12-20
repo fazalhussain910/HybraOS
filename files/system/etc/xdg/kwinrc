@@ -1,8 +1,22 @@
 [Plugins]
 blurEnabled=true
+kwin4_effect_shapecornersEnabled=true
 contrastEnabled=true
 magiclampEnabled=true
 
 [Effect-blur]
 BlurStrength=6
 
+[Effect-better_blur_dx]
+CornerRadius=14
+BlurDocks=true
+BlurMenus=true
+BlurDecorations=false
+BlurMatching=false
+BlurNonMatching=false
+
+[org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__MacTahoe-Dark

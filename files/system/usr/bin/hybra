@@ -192,6 +192,19 @@ kwin_reload() {
 power() { command -v powerprofilesctl >/dev/null && powerprofilesctl set "$1" 2>/dev/null || true; }
 
 HYBRA_CFG="$HOME/.config/hybra"
+# Glass: Better Blur DX (rounded frosted glass) when the image has it, else KDE's own blur.
+has_fx() { ls /usr/lib64/qt6/plugins/kwin/effects/plugins/"$1".so >/dev/null 2>&1; }
+glass() { # on|off [strength]
+  if has_fx better_blur_dx; then
+    kwin_set Plugins blurEnabled false
+    kwin_set Plugins better_blur_dxEnabled "$([ "$1" = on ] && echo true || echo false)"
+  else
+    kwin_set Plugins blurEnabled "$([ "$1" = on ] && echo true || echo false)"
+  fi
+  [ -n "${2:-}" ] && kwin_set Effect-blur BlurStrength "$2"
+  return 0
+}
+corners() { has_fx kwin4_effect_shapecorners && kwin_set Plugins kwin4_effect_shapecornersEnabled "$1"; return 0; }
 mem_kb() { awk '/^MemTotal/{print $2}' /proc/meminfo; }
 auto_tier() {  # lite under ~6 GB, balanced under ~12 GB, turbo above
   local m; m=$(mem_kb)
@@ -201,7 +214,8 @@ auto_tier() {  # lite under ~6 GB, balanced under ~12 GB, turbo above
 apply_mode() {
   case "$1" in
     lite)        # 4 GB machines: instant, no heavy effects
-      kwin_set Plugins blurEnabled false
+      glass off
+      corners true                              # rounded corners are light
       kwin_set Plugins contrastEnabled false
       kwin_set Plugins wobblywindowsEnabled false
       kwin_set Plugins magiclampEnabled true    # genie stays: it is light
@@ -211,7 +225,8 @@ apply_mode() {
       power balanced
       ;;
     balanced)    # 8 GB machines: full look, light effects
-      kwin_set Plugins blurEnabled true
+      glass on
+      corners true
       kwin_set Plugins contrastEnabled true
       kwin_set Plugins wobblywindowsEnabled false
       kwin_set Plugins magiclampEnabled true
@@ -221,7 +236,8 @@ apply_mode() {
       power balanced
       ;;
     beauty)      # every effect on
-      kwin_set Plugins blurEnabled true
+      glass on
+      corners true
       kwin_set Plugins contrastEnabled true
       kwin_set Plugins wobblywindowsEnabled true
       kwin_set Plugins magiclampEnabled true
@@ -231,7 +247,8 @@ apply_mode() {
       power balanced
       ;;
     turbo)       # 16 GB+ machines: full look, snappier animations, CPU at full speed
-      kwin_set Plugins blurEnabled true
+      glass on
+      corners true
       kwin_set Plugins contrastEnabled true
       kwin_set Plugins wobblywindowsEnabled false
       kwin_set Plugins magiclampEnabled true
@@ -241,7 +258,8 @@ apply_mode() {
       power performance
       ;;
     performance) # for gaming: effects off, CPU at full speed
-      kwin_set Plugins blurEnabled false
+      glass off
+      corners false
       kwin_set Plugins contrastEnabled false
       kwin_set Plugins wobblywindowsEnabled false
       kwin_set Plugins magiclampEnabled false
@@ -259,7 +277,7 @@ mode() {
     auto|"")
       rm -f "$HYBRA_CFG/manual"
       local t; t=$(auto_tier)
-      apply_mode "$t" && echo "$t" > "$HYBRA_CFG/applied2"
+      apply_mode "$t" && echo "$t" > "$HYBRA_CFG/applied3"
       say "Auto mode: this PC has $(( $(mem_kb) / 1024 / 1024 + 1 )) GB RAM, so Hybra uses: $t"
       ;;
     lite|balanced|beauty|turbo|performance)
@@ -280,10 +298,19 @@ adapt() {
     echo "$LAYOUT_VERSION" > "$HYBRA_CFG/layout-version"
     ( sleep 8; set_layout "$(cat "$HYBRA_CFG/layout" 2>/dev/null || echo mac)" --yes >/dev/null 2>&1 ) &
   fi
+  # Look moved from WhiteSur to MacTahoe (Dec 2026): switch users who still have the old one
+  if grep -qs "WhiteSur" "$HOME/.config/kdeglobals" "$HOME/.config/plasmarc" "$HOME/.config/kcminputrc" "$HOME/.config/Kvantum/kvantum.kvconfig" && [ -d /usr/share/plasma/desktoptheme/MacTahoe-Dark ]; then
+    ( sleep 10
+      plasma-apply-colorscheme MacTahoeDark; plasma-apply-desktoptheme MacTahoe-Dark; plasma-apply-cursortheme MacTahoe-cursors
+      kwriteconfig6 --file kdeglobals --group Icons --key Theme MacTahoe-dark
+      kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__MacTahoe-Dark
+      [ -f "$HOME/.config/Kvantum/kvantum.kvconfig" ] && kwriteconfig6 --file "$HOME/.config/Kvantum/kvantum.kvconfig" --group General --key theme MacTahoeDark
+      kwin_reload ) >/dev/null 2>&1 &
+  fi
   [ -f "$HYBRA_CFG/manual" ] && exit 0
   local t; t=$(auto_tier)
-  [ "$(cat "$HYBRA_CFG/applied2" 2>/dev/null)" = "$t" ] && exit 0
-  apply_mode "$t" && echo "$t" > "$HYBRA_CFG/applied2"
+  [ "$(cat "$HYBRA_CFG/applied3" 2>/dev/null)" = "$t" ] && exit 0
+  apply_mode "$t" && echo "$t" > "$HYBRA_CFG/applied3"
 }
 kwrite_anim() { kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor "$1"; }
 

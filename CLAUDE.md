@@ -19,7 +19,7 @@ It was first called "Agentic OS"; it was renamed to **Hybra OS** on 2026-12-15 b
 | Path | What |
 |---|---|
 | `recipes/recipe.yml` | The OS recipe: packages, files, scripts, first-boot flatpaks, signing |
-| `files/scripts/` | Build-time scripts: `desktop-theme.sh` (WhiteSur), `performance.sh`, `dev-tools.sh` (VS Code), `branding.sh` |
+| `files/scripts/` | Build-time scripts: `desktop-theme.sh` (MacTahoe), `effects.sh` (Better Blur DX, Rounded Corners), `performance.sh`, `dev-tools.sh` (VS Code), `branding.sh` |
 | `files/system/` | Files copied into `/` (configs, `hybra` command, wallpaper, logo, look-and-feel) |
 | `files/system/usr/bin/hybra` | The `hybra` command (help, update, rollback, mode, game, run, dev, ram, zram, lite…) |
 | `files/system/etc/xdg/` | System defaults: kdeglobals, Windows shortcuts (`kglobalshortcutsrc`), kwinrc, baloo off, .exe → Bottles |

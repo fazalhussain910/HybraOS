@@ -3,7 +3,7 @@
     "KPlugin": {
         "Authors": [ { "Name": "Fazal Hussain" } ],
         "Category": "Global Themes (Plasma 6)",
-        "Description": "Hybra OS default look: WhiteSur dark, top bar and a floating dock",
+        "Description": "Hybra OS default look: MacTahoe dark, top bar and a floating dock",
         "EnabledByDefault": true,
         "Id": "com.hybraos.desktop",
         "License": "GPLv3",

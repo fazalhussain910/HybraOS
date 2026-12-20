@@ -6,7 +6,7 @@ Hybra OS is a custom Linux OS by **Fazal Hussain**: Mac-level design, Windows sh
 gaming and Windows apps, developer tools, and a built-in AI agent. It is built with
 [BlueBuild](https://blue-build.org) on top of [Bazzite](https://bazzite.gg) (Fedora Atomic).
 
-> Status: **v0.5, early development.** Branding, the macOS-style look (WhiteSur dark theme by
+> Status: **v0.5, early development.** Branding, the macOS-style look (MacTahoe dark theme by
 > vinceliuice, a top bar, a floating dock and the Hybra OS wallpaper), Windows-style shortcuts,
 > low-RAM defaults, gaming (`hybra game`), Windows programs with Bottles (double-click an `.exe` or
 > `hybra run file.exe`), dev tools (VS Code, Node.js, GitHub CLI, `hybra dev setup` for Claude Code)

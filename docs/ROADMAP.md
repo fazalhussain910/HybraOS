@@ -26,9 +26,9 @@ a great developer setup and a built-in AI agent, all light enough for an 8 GB la
 
 ## After v1.0
 - v1.0.1: Mac-style desktop widgets (clock + weather tiles, music player below), Spotlight-style search in the middle of the screen (Alt+Space / Win+R). `hybra drivers` (checks every device has a driver, finds firmware updates online) and `hybra drivers update` (installs firmware + system driver updates). Wave dock (Crystal Dock).
+- v1.1 (Dec 2026, from research of the most popular macOS-style KDE setups): MacTahoe theme, icons and cursors (replaces WhiteSur); Better Blur DX frosted glass with rounded corners; KDE Rounded Corners on every window. Glass is off in lite (4 GB) and gaming modes; rounded corners stay on except in gaming mode. Smoothness on real hardware still to be measured.
 
 ## Later (after v1.0)
-- Mac-style dock magnification ("wave") needs a custom Plasma widget.
 - Remaining installer screens that still say Bazzite.
 - Hybra sounds and icon accents.
 
@@ -38,3 +38,6 @@ a great developer setup and a built-in AI agent, all light enough for an 8 GB la
 - Desktop widgets: [Liquid Glass KDE Widgets](https://github.com/jaxparrow07/liquidglass-kde-widgets) by Jack Faith, GPL-3.0 (clock, weather, music). Hybra changes: weather finds the city by itself; bundled Apple SF fonts replaced by Inter.
 - Control Center: [KDE Control Station](https://github.com/EliverLara/kde-control-station) by Eliver Lara, GPL-3.0.
 - App launcher (Win key): [Tahoe Launcher](https://github.com/EliverLara/TahoeLauncher) by Eliver Lara, GPL.
+- Look: [MacTahoe KDE theme](https://github.com/vinceliuice/MacTahoe-kde) and [MacTahoe icons + cursors](https://github.com/vinceliuice/MacTahoe-icon-theme) by Vince Liuice, GPL-3.0 / LGPL-3.0. Hybra change: the Apple logo icon is replaced by the Hybra logo.
+- Frosted glass: [Better Blur DX](https://github.com/xarblu/kwin-effects-better-blur-dx) by Xarblu and contributors (fork of KWin blur and Better Blur by taj-ny), GPL-3.0.
+- Rounded window corners: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners) by Matin Lotfaliei, GPL-3.0.
