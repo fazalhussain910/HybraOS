@@ -83,5 +83,5 @@ if (desks.length > 0) {
 desktopsForActivity(currentActivity()).forEach(function (d) {
     d.wallpaperPlugin = "org.kde.image";
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    d.writeConfig("Image", "file:///usr/share/wallpapers/HybraOS/");
+    d.writeConfig("Image", "file:///usr/share/wallpapers/HybraOS-Glass/");
 });

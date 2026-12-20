@@ -26,7 +26,7 @@ LayoutName=org.kde.breeze.desktop
 name=MacTahoe-Dark
 
 [Wallpaper]
-Image=HybraOS
+Image=HybraOS-Glass
 
 [ksplashrc][KSplash]
 Engine=KSplashQML
