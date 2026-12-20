@@ -12,7 +12,8 @@ CORNERS_COMMIT=f6a0864e4fdb2ad237e53a7c96bee91cc7ad7c91  # Dec 2026
 BUILD_DEPS="git cmake gcc-c++ extra-cmake-modules kwin-devel libepoxy-devel libdrm-devel wayland-devel
   qt6-qtbase-private-devel qt6-qtdeclarative-devel qt6-qttools-devel kf6-kconfig-devel
   kf6-kconfigwidgets-devel kf6-kcmutils-devel kf6-ki18n-devel kf6-kguiaddons-devel
-  kf6-kwindowsystem-devel kf6-kcoreaddons-devel kf6-kglobalaccel-devel kf6-kxmlgui-devel"
+  kf6-kwindowsystem-devel kf6-kcoreaddons-devel kf6-kglobalaccel-devel kf6-kxmlgui-devel
+  kdecoration-devel kf6-kcolorscheme-devel kf6-kwidgetsaddons-devel libX11-devel libxcb-devel"
 
 rpm -qa --qf '%{NAME}\n' | sort > /tmp/fx-before.txt
 dnf5 install -y --skip-unavailable $BUILD_DEPS
