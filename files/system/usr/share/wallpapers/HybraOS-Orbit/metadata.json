@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Fazal Hussain" } ],
+        "Id": "HybraOS-Orbit",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Hybra OS Orbit"
+    }
+}

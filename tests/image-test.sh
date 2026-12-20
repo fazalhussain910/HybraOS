@@ -81,6 +81,7 @@ check "Better Blur DX effect"              test -f /usr/lib64/qt6/plugins/kwin/e
 check "Rounded Corners effect"             test -f /usr/lib64/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so
 check "Effects have their libraries"       sh -c '! ldd /usr/lib64/qt6/plugins/kwin/effects/plugins/better_blur_dx.so /usr/lib64/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so | grep -q "not found"'
 check "Effects licences"                   test -f /usr/share/licenses/hybra-third-party/better-blur-dx/LICENSE
+check "Orbit wallpaper"                   test -f /usr/share/wallpapers/HybraOS-Orbit/contents/images/1920x1080.jpg
 check "Inter font installed"               bash -c 'fc-list | grep -qi "Inter"'
 check "login screen wallpaper is Hybra"  grep -q 'wallpapers/HybraOS' /usr/lib/plasmalogin/defaults.conf
 check "lock screen wallpaper is Hybra"   grep -q 'wallpapers/HybraOS' /etc/xdg/kscreenlockerrc
