@@ -46,6 +46,8 @@ cosign verify --key cosign.pub ghcr.io/fazalhussain910/hybra-os
 
 ## Installer ISO
 
+**Download:** [Hybra OS ISO, one file (archive.org)](https://archive.org/download/hybra-os/hybra-os-live-amd64.iso) · [4 parts on GitHub Releases](https://github.com/fazalhussain910/HybraOS/releases/latest) · [all links and the SHA256](docs/DOWNLOAD.md)
+
 The ISO is built by hand from the published image: **Actions > build-iso > Run workflow**. It is
 published as a GitHub Release, split into parts under 2 GB each, with `join-on-windows.bat` to
 join them back. The ISO steps in `installer/` and `.github/workflows/build-iso.yml` are adapted
